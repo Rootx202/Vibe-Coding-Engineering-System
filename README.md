@@ -124,6 +124,18 @@ What gets installed?
 
 Global installation does not overwrite existing platform configuration; it merges its own keys and prints `notes` when manual merging is required.
 
+### One-Prompt Installation for AI Agents
+
+Copy this prompt into your coding agent (OpenCode, Antigravity, or any agent with shell access):
+
+> Install and configure the Vibe Coding Engineering System in this project automatically:
+> 1. Run `pip install vibe-eng` (if PyPI is unavailable, run `pip install "git+https://github.com/Rootx202/Vibe-Coding-Engineering-System.git@main"`).
+> 2. From the project root run `vibe-init .` to install skills, hooks, plugin, MCP config, and engine (merge only; do not overwrite existing files).
+> 3. Run `vibe-eng map .` to generate the 10 project intelligence maps.
+> 4. Verify `vibe-eng --help`, `vibe-mcp`, and `.vibe/maps/project_intelligence_map.json`, then report any files that need manual merging.
+
+For all projects on the machine, replace step 2 with `vibe-init --global`.
+
 ### Branching and Versioning Strategy
 
 - `main`: stable released versions.

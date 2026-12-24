@@ -124,6 +124,18 @@ vibe-init --global
 
 ملاحظة: التثبيت العام لا يكتب فوق إعدادات المنصات الموجودة بل يدمج مفاتيحه ويطبع `notes` عند الحاجة إلى دمج يدوي.
 
+### التثبيت ببرومبت واحد للوكلاء
+
+انسخ هذا البرومبت إلى وكيل البرمجة لديك (OpenCode أو Antigravity أو أي وكيل يملك صلاحية تنفيذ الأوامر):
+
+> ثبّت وأعدّ نظام Vibe Coding Engineering System في هذا المشروع تلقائياً:
+> 1. شغّل `pip install vibe-eng` (وإذا لم يتوفر على PyPI شغّل `pip install "git+https://github.com/Rootx202/Vibe-Coding-Engineering-System.git@main"`).
+> 2. من جذر المشروع شغّل `vibe-init .` لتثبيت المهارات والـ hooks والإضافة وإعداد MCP والمحرك (دمج فقط دون الكتابة فوق الملفات الموجودة).
+> 3. شغّل `vibe-eng map .` لتوليد خرائط ذكاء المشروع العشر.
+> 4. تحقق من `vibe-eng --help` و`vibe-mcp` و`.vibe/maps/project_intelligence_map.json`، ثم أبلغ عن أي ملفات تحتاج دمجاً يدوياً.
+
+للتثبيت العام لكل المشاريع على الجهاز استبدل الخطوة 2 بـ `vibe-init --global`.
+
 ### استراتيجية الفروع والإصدارات (Branch per Change / Version)
 
 - `main`: الإصدارات المستقرة المنشورة.
