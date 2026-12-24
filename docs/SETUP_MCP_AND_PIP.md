@@ -28,6 +28,16 @@ vibe-init .
 vibe-eng map .
 ```
 
+### Install globally (all projects for the current user)
+
+```bash
+vibe-init --global
+# or without pip install:
+python3 engine/cli.py init --global
+```
+
+This installs shared skills in `~/.agents/skills`, the engine under `~/.local/share/vibe-coding-engineering-system/engine`, Antigravity global rules/hooks/MCP config under `~/.gemini/config/`, and the OpenCode global plugin/instructions under `~/.config/opencode/`. Existing platform configs are merged; existing global OpenCode config is left untouched with a note.
+
 ## 2. Running as an MCP Server
 
 The server implements MCP JSON-RPC 2.0 over `stdio` with **zero external dependencies**.

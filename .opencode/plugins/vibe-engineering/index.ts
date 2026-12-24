@@ -7,6 +7,7 @@
 import { Plugin } from "@opencode/plugin";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 interface BridgeResult {
@@ -36,7 +37,8 @@ export default Plugin.define({
   async setup(ctx) {
     const cwd = ctx.location.directory;
     const projectDir = (ctx.location as { project?: { directory?: string } }).project?.directory;
-    const bridgePath = findBridge([cwd, projectDir]);
+    const globalEngineRoot = process.env.VIBE_ENGINE_HOME || path.join(os.homedir(), ".local", "share", "vibe-coding-engineering-system");
+    const bridgePath = findBridge([cwd, projectDir, globalEngineRoot]);
     const strictSafety = ctx.options?.strictSafety !== false;
     await ctx.storage.set(
       "autoEngineeringMode",
