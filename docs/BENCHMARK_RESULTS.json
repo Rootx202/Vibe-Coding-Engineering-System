@@ -1,0 +1,57 @@
+{
+  "checks": [
+    [
+      "All 29 skills valid & bounded",
+      "Passed"
+    ],
+    [
+      "Smart skill router accuracy",
+      "Passed"
+    ],
+    [
+      "Antigravity CLI hooks & fail-closed gate",
+      "Passed"
+    ],
+    [
+      "OpenCode V2 plugin bridge",
+      "Passed"
+    ],
+    [
+      "Project Intelligence Mapping (10 maps)",
+      "Passed"
+    ],
+    [
+      "Vulnerable fixture detection",
+      "Passed"
+    ],
+    [
+      "Clean fixture FP & incremental cache",
+      "Passed"
+    ]
+  ],
+  "metrics": {
+    "skill_index_approx_tokens": 1068,
+    "router_token_savings_ratio": 0.86,
+    "avg_hook_execution_ms": 74.72,
+    "map_generation_ms": 6.93,
+    "fixture_category_match_ratio": 1.0,
+    "detected_categories": [
+      "auth",
+      "concurrency",
+      "dependency",
+      "duplication",
+      "idor",
+      "performance",
+      "secret",
+      "security",
+      "sqli",
+      "transaction"
+    ],
+    "missed_categories": [],
+    "total_findings_vuln_app": 14,
+    "false_positive_count_clean_app": 0,
+    "cache_hit_on_repeat": true,
+    "validation_uncached_ms": 1.73,
+    "validation_cached_ms": 0.95
+  }
+}

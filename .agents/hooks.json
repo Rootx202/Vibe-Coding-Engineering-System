@@ -1,0 +1,52 @@
+{
+  "vibe-session-start": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 engine/hooks/antigravity_adapter.py",
+        "timeout": 15
+      }
+    ]
+  },
+  "vibe-safety-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 engine/hooks/antigravity_adapter.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "vibe-post-check": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 engine/hooks/antigravity_adapter.py",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
+  "vibe-stop-gate": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 engine/hooks/antigravity_adapter.py",
+        "timeout": 30
+      }
+    ]
+  }
+}

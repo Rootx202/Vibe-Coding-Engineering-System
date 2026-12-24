@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibe-coding-engineering-system"
+version = "1.1.0"
+description = "AUTO-ENGINEERING MODE toolkit, 29 Agent Skills, real hooks, project intelligence mapper, and MCP stdio server for OpenCode and Google Antigravity CLI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["build>=1.0"]
+
+[project.scripts]
+vibe-eng = "engine.cli:main"
+vibe-mcp = "engine.mcp_server:main"
+vibe-init = "engine.cli:init_cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["engine*"]
+
+[tool.setuptools]
+include-package-data = true

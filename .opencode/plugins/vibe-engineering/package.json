@@ -1,0 +1,14 @@
+{
+  "name": "vibe-engineering-opencode-plugin",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "2.6.7"
+  }
+}

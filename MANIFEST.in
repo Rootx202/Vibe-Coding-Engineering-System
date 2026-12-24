@@ -1,0 +1,3 @@
+include AGENTS.md GEMINI.md opencode.jsonc
+recursive-include .agents *
+recursive-include .opencode *

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vibe-engineering": {
+      "command": "python3",
+      "args": [
+        "engine/mcp_server.py"
+      ],
+      "env": {}
+    }
+  }
+}
