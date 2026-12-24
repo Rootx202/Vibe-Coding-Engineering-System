@@ -7,7 +7,14 @@
 
 ### 1. التثبيت عبر `pip`
 
-من داخل مجلد المشروع المستخرج:
+اسم الحزمة على PyPI هو **`vibe-eng`**:
+
+```bash
+# التثبيت من PyPI
+pip install vibe-eng
+```
+
+أو من داخل مجلد المشروع المستخرج:
 
 ```bash
 # تثبيت قابل للتعديل (مستحسن أثناء التخصيص)
@@ -71,7 +78,14 @@ python3 engine/cli.py init --global
 
 ### 1. Installation via `pip`
 
-From inside the extracted project folder:
+The PyPI package name is **`vibe-eng`**:
+
+```bash
+# Install from PyPI
+pip install vibe-eng
+```
+
+Or from inside the extracted project folder:
 
 ```bash
 # Editable install (recommended during customization)

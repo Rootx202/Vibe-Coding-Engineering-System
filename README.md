@@ -10,7 +10,7 @@
 - **OpenCode (V2)**
 - **Google Antigravity CLI**
 
-آخر مراجعة للوثائق الرسمية: **2026-12-25** — الإصدار الحالي: **v1.2.1**.
+آخر مراجعة للوثائق الرسمية: **2026-12-25** — الإصدار الحالي: **v1.2.2**.
 
 ### أبرز المكونات
 
@@ -58,7 +58,10 @@ python3 tests/test_system.py
 ### التثبيت عبر pip وتشغيل MCP
 
 ```bash
-# التثبيت المحلي عبر pip
+# التثبيت من PyPI
+pip install vibe-eng
+
+# أو التثبيت المحلي من المستودع
 pip install -e .
 
 # تشغيل خادم MCP مباشرة (stdio JSON-RPC 2.0 دون أي تبعيات خارجية)
@@ -79,8 +82,9 @@ python3 engine/mcp_server.py
 git clone https://github.com/Rootx202/Vibe-Coding-Engineering-System.git
 cd Vibe-Coding-Engineering-System
 
-# اختياري: تثبيت أوامر CLI
-pip install -e .
+# اختياري: تثبيت أوامر CLI من PyPI أو من المستودع
+pip install vibe-eng
+# أو: pip install -e .
 ```
 
 #### 2) التثبيت داخل مشروع معين (Project-Local)
@@ -143,7 +147,7 @@ python3 tests/test_system.py
 git add . && git commit -m "feat: describe the change"
 git push -u origin feature/my-change
 # بعد الدمج في main: إنشاء وسم للإصدار
-git tag -a v1.2.1 -m "Release v1.2.1"
+git tag -a v1.2.2 -m "Release v1.2.2"
 git push origin main --tags
 ```
 
@@ -167,7 +171,7 @@ An integrated engineering system for improving software development quality and 
 - **OpenCode (V2)**
 - **Google Antigravity CLI**
 
-Last official-docs review: **2026-12-25** — Current release: **v1.2.1**.
+Last official-docs review: **2026-12-25** — Current release: **v1.2.2**.
 
 ### Highlights
 
@@ -215,7 +219,10 @@ python3 tests/test_system.py
 ### Install via pip and Run MCP
 
 ```bash
-# Editable local install
+# Install from PyPI
+pip install vibe-eng
+
+# Or editable local install from the repository
 pip install -e .
 
 # Run the MCP stdio JSON-RPC 2.0 server (zero external dependencies)
@@ -236,8 +243,9 @@ Official repository: `https://github.com/Rootx202/Vibe-Coding-Engineering-System
 git clone https://github.com/Rootx202/Vibe-Coding-Engineering-System.git
 cd Vibe-Coding-Engineering-System
 
-# Optional: install CLI commands
-pip install -e .
+# Optional: install CLI commands from PyPI or from the repository
+pip install vibe-eng
+# Or: pip install -e .
 ```
 
 #### 2) Project-Local Installation
@@ -300,7 +308,7 @@ python3 tests/test_system.py
 git add . && git commit -m "feat: describe the change"
 git push -u origin feature/my-change
 # After merging into main, tag the release
-git tag -a v1.2.1 -m "Release v1.2.1"
+git tag -a v1.2.2 -m "Release v1.2.2"
 git push origin main --tags
 ```
 

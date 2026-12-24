@@ -22,7 +22,7 @@ from engine.hooks.policy import evaluate_tool_call
 # Newest first. Keep this list to actual MCP specification revisions.
 SUPPORTED_PROTOCOL_VERSIONS = ("2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 PROTOCOL_VERSION = "2025-11-25"
-SERVER_INFO = {"name": "vibe-coding-engineering-system", "version": "1.2.1"}
+SERVER_INFO = {"name": "vibe-coding-engineering-system", "version": "1.2.2"}
 
 TOOLS: List[Dict[str, Any]] = [
     {
