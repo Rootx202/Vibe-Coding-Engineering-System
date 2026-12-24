@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.cli import init_workspace
+from engine.cli import init_workspace, install_global
 from engine.mcp_server import PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS
 
 MCP_SERVER = ROOT / "engine" / "mcp_server.py"
@@ -81,6 +81,31 @@ def main():
         assert (root / ".agents" / "skills" / "secure-development" / "SKILL.md").is_file()
         assert (root / "opencode.jsonc").read_text(encoding="utf-8") == '{ "model": "custom" }\n'
         assert any("opencode.jsonc" in note for note in init_res["notes"])
+
+    # Test global installation into an isolated HOME without touching real user configs
+    with tempfile.TemporaryDirectory() as tmp:
+        home = Path(tmp)
+        (home / ".gemini" / "config").mkdir(parents=True)
+        (home / ".gemini" / "config" / "hooks.json").write_text(
+            json.dumps({"user-existing-hook": {"enabled": True}}), encoding="utf-8"
+        )
+        res = install_global(home=home)
+        assert res["status"] == "Passed"
+        assert (home / ".agents" / "skills" / "secure-development" / "SKILL.md").is_file()
+        global_engine = home / ".local" / "share" / "vibe-coding-engineering-system" / "engine"
+        assert (global_engine / "hooks" / "antigravity_adapter.py").is_file()
+        assert (global_engine / "mcp_server.py").is_file()
+        hooks = json.loads((home / ".gemini" / "config" / "hooks.json").read_text(encoding="utf-8"))
+        assert "user-existing-hook" in hooks
+        assert str(global_engine / "hooks" / "antigravity_adapter.py") in hooks["vibe-safety-gate"]["PreToolUse"][0]["hooks"][0]["command"]
+        mcp = json.loads((home / ".gemini" / "config" / "mcp_config.json").read_text(encoding="utf-8"))
+        assert mcp["mcpServers"]["vibe-engineering"]["args"] == [str(global_engine / "mcp_server.py")]
+        assert (home / ".gemini" / "config" / "rules" / "auto-engineering.md").is_file()
+        assert (home / ".config" / "opencode" / "plugins" / "vibe-engineering" / "index.ts").is_file()
+        assert (home / ".config" / "opencode" / "AGENTS.md").is_file()
+        oconfig = json.loads((home / ".config" / "opencode" / "opencode.jsonc").read_text(encoding="utf-8"))
+        assert oconfig["mcp"]["vibe-engineering"]["command"][1] == str(global_engine / "mcp_server.py")
+        assert "permissions" in oconfig
 
     # Check pyproject.toml exists and parses if tomllib available
     pyproject = ROOT / "pyproject.toml"

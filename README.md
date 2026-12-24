@@ -50,14 +50,11 @@ python3 tests/test_system.py
 - `docs/`: التوثيق، جدول التوافق، وتقرير القياس الفعلي.
 - `tests/`: تطبيقات اختبار (معيبة ونظيفة) + `test_system.py`.
 
-## التثبيت عبر pip وتشغيل MCP (جديد في v1.1.0)
+## التثبيت عبر pip وتشغيل MCP (v1.2.0)
 
 ```bash
 # التثبيت المحلي عبر pip
 pip install -e .
-
-# تهيئة أي مشروع جديد أو قائم
-vibe-init /path/to/your-project
 
 # تشغيل خادم MCP مباشرة (stdio JSON-RPC 2.0 دون أي تبعيات خارجية)
 vibe-mcp
@@ -66,3 +63,82 @@ python3 engine/mcp_server.py
 ```
 
 تم إضافة `.agents/mcp_config.json` لـ Google Antigravity CLI، وكتلة `"mcp"` داخل `opencode.jsonc` لـ OpenCode. التفاصيل الكاملة في `docs/SETUP_MCP_AND_PIP.md`.
+
+## التحميل والتثبيت — محلياً أو بشكل عام
+
+المستودع الرسمي: `https://github.com/Rootx202/Vibe-Coding-Engineering-System`
+
+### 1) تحميل المشروع
+
+```bash
+git clone https://github.com/Rootx202/Vibe-Coding-Engineering-System.git
+cd Vibe-Coding-Engineering-System
+
+# اختياري: تثبيت أوامر CLI
+pip install -e .
+```
+
+### 2) التثبيت داخل مشروع معين (Project-Local)
+
+ينسخ المهارات والـ hooks والإضافة والـ MCP والإعدادات داخل جذر المشروع الذي تختاره، ويدمج الملفات الناقصة دون حذف ملفاتك:
+
+```bash
+# من مستودع المشروع مباشرة
+python3 engine/cli.py init /path/to/your-project
+# أو بعد pip install
+vibe-init /path/to/your-project
+
+# ثم من داخل المشروع
+cd /path/to/your-project
+python3 engine/cli.py map .
+```
+
+ينشئ/يكمل: `AGENTS.md`, `GEMINI.md`, `opencode.jsonc`, `.agents/`, `.opencode/`, `engine/`.
+
+### 3) التثبيت العام على الوكيل (Global — لكل المشاريع)
+
+```bash
+python3 engine/cli.py init --global
+# أو بعد pip install
+vibe-init --global
+```
+
+ماذا يثبّت؟
+
+| المسار | المنصة / الغرض |
+| :--- | :--- |
+| `~/.agents/skills/` | المهارات الـ29 مشتركة عالمياً لـ OpenCode وAntigravity |
+| `~/.local/share/vibe-coding-engineering-system/engine/` | محرك Python والـ hooks والـ MCP (المسار العام) |
+| `~/.gemini/config/rules/auto-engineering.md` | قاعدة Antigravity التلقائية |
+| `~/.gemini/config/hooks.json` | Hooks عالمية بأوامر مطلقة (يدمج مع الموجود) |
+| `~/.gemini/config/mcp_config.json` | خادم `vibe-engineering` عالمي (يدمج مع الموجود) |
+| `~/.config/opencode/plugins/vibe-engineering/` | إضافة OpenCode V2 عالمية |
+| `~/.config/opencode/AGENTS.md` | تعليمات OpenCode العالمية (إن لم توجد أو تُضاف إليها إشارة) |
+| `~/.config/opencode/opencode.jsonc` | فقط إذا لم يكن لديك إعداد OpenCode عالمي (لتفادي الكتابة فوق إعداداتك) |
+
+ملاحظة: التثبيت العام لا يكتب فوق إعدادات المنصات الموجودة بل يدمج مفاتيحه ويطبع `notes` عند الحاجة إلى دمج يدوي.
+
+## استراتيجية الفروع والإصدارات (Branch per Change / Version)
+
+- `main`: الإصدارات المستقرة المنشورة.
+- `feature/<name>` لكل تعديل أو ميزة جديدة.
+- `fix/<name>` لكل إصلاح.
+- `release/vX.Y.Z` + وسم `vX.Y.Z` لكل إصدار.
+
+مثال سير العمل:
+
+```bash
+git checkout main && git pull
+git checkout -b feature/my-change
+# ... تعديلاتك واختباراتك ...
+python3 -m unittest discover -s tests
+python3 tests/test_mcp_and_pip.py
+python3 tests/test_system.py
+git add . && git commit -m "feat: describe the change"
+git push -u origin feature/my-change
+# بعد الدمج في main: إنشاء وسم للإصدار
+git tag -a v1.2.0 -m "Release v1.2.0"
+git push origin main --tags
+```
+
+الإصدار الحالي: **v1.2.0** (فرع التطوير: `feature/global-install-v1.2.0`).
